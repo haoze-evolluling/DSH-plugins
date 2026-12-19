@@ -1,0 +1,66 @@
+{
+  "name": "@haoze-evolluling/dsh-continue",
+  "version": "0.1.0",
+  "description": "通过 /continue 命令续跑被中断的任务。",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "plugin",
+    "continue",
+    "resume",
+    "slash-command"
+  ],
+  "type": "module",
+  "scripts": {
+    "test": "node test/menu-row.mjs"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "locale/*.json",
+    "icon.svg"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/haoze-evolluling/DSH-plugins.git",
+    "directory": "dsh-continue"
+  },
+  "homepage": "https://github.com/haoze-evolluling/DSH-plugins/tree/main/dsh-continue#readme",
+  "bugs": {
+    "url": "https://github.com/haoze-evolluling/DSH-plugins/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "external": [
+        "@deepseek-ai/dsh-client-ui-primitives"
+      ],
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-commands"
+      ]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Continue",
+    "description": "提供 /continue 命令：提交一条固定续跑指令（“The app was quit while you were working. Please continue from where you left off.”），让中断的 Agent 接续之前的任务，无需重新交代上下文。斜杠菜单里显示为 Continue continue，带播放图标与一行说明，与其它指令对齐。指令以插件自己的消息来源记录，聊天记录里只显示一行可折叠的触发条目，不出现用户气泡；命令卡片只显示宿主的已完成状态。不接受参数；Agent 正在工作时会被拒绝，避免续跑任务排在既有工作之后。"
+  }
+}

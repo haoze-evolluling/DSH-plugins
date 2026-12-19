@@ -1,0 +1,65 @@
+{
+  "name": "@haoze-evolluling/dsh-rollback",
+  "version": "0.1.0",
+  "description": "把对话回退到任意一条消息之前，保留文件与其他实际成果。",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "plugin",
+    "rollback",
+    "rewind",
+    "conversation"
+  ],
+  "type": "module",
+  "scripts": {
+    "test": "node test/cut.mjs"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "locale/*.json",
+    "icon.svg"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/haoze-evolluling/DSH-plugins.git",
+    "directory": "dsh-rollback"
+  },
+  "homepage": "https://github.com/haoze-evolluling/DSH-plugins/tree/main/dsh-rollback#readme",
+  "bugs": {
+    "url": "https://github.com/haoze-evolluling/DSH-plugins/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-chat",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-workspace"
+      ]
+    }
+  }
+}
